@@ -1,5 +1,6 @@
-title: Sifting Through the Rubbish
-subheading: Taking bigger risks through an under reported segment of the market
+---
+title: "Sifting Through the Rubbish"
+subheading: "Taking bigger risks through an under reported segment of the market"
 date: 2026-12-12
 tags: [investing]
 ---
