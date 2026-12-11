@@ -1,6 +1,6 @@
 ---
 // Line-art illustration of a cluttered desk. Uses currentColor so it
-// follows light/dark mode; the chart and sticky note use the accent green.
+// follows light/dark mode; the chart line is red (--chart-down) and the sticky note is accent green.
 interface Props { width?: number; class?: string }
 const { width = 96, class: className } = Astro.props;
 ---
@@ -22,7 +22,8 @@ const { width = 96, class: className } = Astro.props;
   <!-- monitor -->
   <rect x="42" y="18" width="38" height="28" rx="2" />
   <path d="M58 46v9h4v-9M53 55h14v3H53z" />
-  <polyline points="46,40 52,34 57,37 63,28 69,31 76,23" stroke="var(--accent)" stroke-width="2" />
+  <polyline points="46,23 52,29 57,26 63,35 69,32 76,41" stroke="var(--chart-down)" stroke-width="2" />
+  <path d="M72.5 41h3.5v-3.5" stroke="var(--chart-down)" stroke-width="2" />
   <!-- sticky notes -->
   <rect x="74" y="13" width="9" height="9" fill="var(--accent)" stroke="var(--accent)" transform="rotate(10 78.5 17.5)" />
   <rect x="37" y="20" width="8" height="8" transform="rotate(-12 41 24)" />

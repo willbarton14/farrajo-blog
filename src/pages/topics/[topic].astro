@@ -27,6 +27,6 @@ const { name, posts } = Astro.props as { name: string; posts: Post[] };
 <style>
   .topic-label { margin: 2rem 0 0; }
   .page-title { margin-top: 0; text-transform: capitalize; }
-  .list { border-top: 3px solid var(--rule); margin-bottom: 2rem; }
+  .list { border-top: var(--divider); margin-bottom: 2rem; }
   .list > :global(.card) { padding: 1.25rem 0; border-bottom: 1px solid var(--rule-light); }
 </style>

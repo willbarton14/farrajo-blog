@@ -17,6 +17,10 @@
   --accent: #1e4d36;        /* dark green */
   --accent-hover: #143726;
   --accent-soft: #e3ece6;
+  --chart-down: #b3261e;    /* red chart line in the logo */
+
+  /* One style for every divider between header, sections and posts */
+  --divider: 1px solid var(--rule);
 
   /* Sizing */
   --content-width: 1180px;
@@ -33,4 +37,5 @@
   --accent: #6fbf8f;        /* lighter green so it reads on dark */
   --accent-hover: #8fd3aa;
   --accent-soft: #1d2c23;
+  --chart-down: #ef5f57;
 }

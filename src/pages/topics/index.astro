@@ -21,7 +21,7 @@ const topics = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 </BaseLayout>
 
 <style>
-  .topics { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 3px solid var(--rule);
+  .topics { list-style: none; padding: 0; margin: 2rem 0 0; border-top: var(--divider);
     display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 2rem; }
   .topics li { display: flex; justify-content: space-between; align-items: baseline;
     padding: .8rem 0; border-bottom: 1px solid var(--rule-light); }

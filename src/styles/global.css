@@ -35,8 +35,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; font-weigh
 
 /* Section headings, newspaper style: heavy rule above */
 .section-head {
-  border-top: 3px solid var(--rule);
-  border-bottom: 1px solid var(--rule-light);
+  border-top: var(--divider);
+  border-bottom: var(--divider);
   margin: 2rem 0 1.25rem;
   padding: .45rem 0;
   font-family: var(--font-body);
