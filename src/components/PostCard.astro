@@ -8,13 +8,20 @@ const { title, subheading, date, tags } = post.data;
 const topic = tags[0];
 ---
 <article class:list={['card', { featured }]}>
-  {topic && <a class="kicker label" href={`/topics/${slugify(topic)}/`}>{topic}</a>}
+  <p class="kickers">
+    {featured && post.data.pinned && <span class="label pinned">Pinned</span>}
+    {topic && <a class="kicker label" href={`/topics/${slugify(topic)}/`}>{topic}</a>}
+  </p>
   <h2 class="card-title"><a href={`/posts/${post.id}/`}>{title}</a></h2>
   <p class="card-dek">{subheading}</p>
   <p class="meta label"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
 </article>
 
 <style>
+  .kickers { margin: 0; display: flex; gap: .6rem; align-items: baseline; }
+  .featured .kickers { justify-content: center; }
+  .pinned { color: var(--text-muted); font-weight: 600; }
+  .pinned::after { content: '·'; margin-left: .6rem; }
   .card { display: flex; flex-direction: column; gap: .35rem; }
   .card-title { margin: 0; font-size: 1.45rem; }
   .card-title a { text-decoration: none; }

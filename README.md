@@ -24,6 +24,7 @@ subheading: "One sentence that appears under the headline on cards and the post.
 date: 2026-12-15
 tags: [investing, markets]   # the first tag is shown as the green label above the headline
 draft: false                 # true = only visible in `npm run dev`
+pinned: false                # true = keep as the big lead story on the home page
 ---
 
 Your post, in Markdown.

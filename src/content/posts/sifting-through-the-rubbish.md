@@ -3,6 +3,7 @@ title: "Sifting Through the Rubbish"
 subheading: "Taking bigger risks through an underreported segment of the market"
 date: 2026-12-12
 tags: [investing]
+pinned: true
 ---
 
 This might be the dumbest blog/investment thesis/nonsense you have ever read in your life. I apologize for that but I wanted a way to track my thoughts and investments over time and maybe get a little recognition for how incredibly flawed my analysis will be. I am the type of "investor" that will wait months for a stock to decline by 2% to buy and subsequently miss a 20% gain. I am also the type to buy a stock after 20 minutes of research if I believe in the thesis and live with the consequences until another opportunity presents itself. 

@@ -4,7 +4,9 @@ import PostCard from '../components/PostCard.astro';
 import { getPosts, slugify } from '../utils';
 
 const posts = await getPosts();
-const [lead, ...rest] = posts;
+// The lead story is the newest pinned post, or else the newest post
+const lead = posts.find((p) => p.data.pinned) ?? posts[0];
+const rest = posts.filter((p) => p !== lead);
 const topics = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 ---
 <BaseLayout>

@@ -10,6 +10,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // true = keep this post as the lead story at the top of the home page
+    pinned: z.boolean().default(false),
   }),
 });
 
