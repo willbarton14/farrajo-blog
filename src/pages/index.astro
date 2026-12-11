@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, slugify } from '../utils';
+
+const posts = await getPosts();
+const [lead, ...rest] = posts;
+const topics = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<BaseLayout>
+  {lead && (
+    <section class="lead" aria-label="Top story">
+      <PostCard post={lead} featured />
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section aria-labelledby="latest">
+      <h2 id="latest" class="section-head">Latest</h2>
+      <div class="grid">
+        {rest.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+  )}
+
+  {topics.length > 0 && (
+    <section aria-labelledby="topics">
+      <h2 id="topics" class="section-head">Browse by topic</h2>
+      <ul class="tag-list">
+        {topics.map((t) => <li><a href={`/topics/${slugify(t)}/`}>{t}</a></li>)}
+      </ul>
+    </section>
+  )}
+
+  {posts.length === 0 && <p class="page-dek">No posts yet. Add one to <code>src/content/posts/</code>.</p>}
+</BaseLayout>
+
+<style>
+  .lead { padding: 2rem 0 1.5rem; text-align: center; }
+  .lead :global(.card) { align-items: center; }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border-bottom: 1px solid var(--rule-light);
+  }
+  .grid > :global(.card) {
+    padding: .25rem 1.5rem 1.75rem;
+    border-left: 1px solid var(--rule-light);
+  }
+  .grid > :global(.card:nth-child(3n + 1)) { border-left: 0; padding-left: 0; }
+  .grid > :global(.card:nth-child(3n)) { padding-right: 0; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .grid > :global(.card) { border-left: 1px solid var(--rule-light); padding: .25rem 1.25rem 1.5rem; }
+    .grid > :global(.card:nth-child(odd)) { border-left: 0; padding-left: 0; }
+    .grid > :global(.card:nth-child(even)) { padding-right: 0; }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; border-bottom: 0; }
+    .grid > :global(.card) {
+      border-left: 0; padding: 0 0 1.25rem; margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import { SITE_TITLE } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <span class="brand">{SITE_TITLE}</span>
+    <nav class="label" aria-label="Footer">
+      <a href="/about/">About</a> · <a href="/archive/">Archive</a> · <a href="/rss.xml">RSS</a>
+    </nav>
+    <p class="meta">© {year} {SITE_TITLE}. For information only; not investment advice.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 3px double var(--rule); padding: 2rem 0 3rem; text-align: center; }
+  .inner { display: grid; gap: .5rem; justify-items: center; }
+  .brand { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; }
+  nav a { text-decoration: none; }
+  p { margin: 0; }
+</style>

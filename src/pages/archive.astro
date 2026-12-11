@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, formatDate } from '../utils';
+
+const posts = await getPosts();
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+  const y = p.data.date.getUTCFullYear();
+  byYear.set(y, [...(byYear.get(y) ?? []), p]);
+}
+---
+<BaseLayout title="Archive" description="Every post, newest first.">
+  <h1 class="page-title">Archive</h1>
+  <p class="page-dek">Every post, newest first.</p>
+  {[...byYear.entries()].map(([year, list]) => (
+    <section>
+      <h2 class="section-head">{year}</h2>
+      <ol class="archive">
+        {list.map((p) => (
+          <li>
+            <time class="label meta" datetime={p.data.date.toISOString()}>{formatDate(p.data.date, 'short')}</time>
+            <div>
+              <a href={`/posts/${p.id}/`}>{p.data.title}</a>
+              <p class="meta">{p.data.subheading}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .archive { list-style: none; padding: 0; margin: 0; }
+  .archive li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .7rem 0;
+    border-bottom: 1px solid var(--rule-light); }
+  .archive a { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+  .archive p { margin: .15rem 0 0; }
+  @media (max-width: 600px) { .archive li { grid-template-columns: 1fr; gap: .1rem; } }
+</style>

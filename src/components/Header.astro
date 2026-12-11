@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { SITE_TITLE, SITE_TAGLINE } from '../consts';
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/topics/', label: 'Topics' },
+  { href: '/archive/', label: 'Archive' },
+  { href: '/search/', label: 'Search' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container">
+    <div class="topbar">
+      <span class="label meta" id="today"></span>
+      <ThemeToggle />
+    </div>
+
+    <a href="/" class="masthead" aria-label={`${SITE_TITLE}, home`}>
+      <Logo class="masthead-logo" width={130} />
+      <span class="masthead-title">{SITE_TITLE}</span>
+    </a>
+    <p class="tagline">{SITE_TAGLINE}</p>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} class="label" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const el = document.getElementById('today');
+  if (el) el.textContent = new Date().toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  });
+</script>
+
+<style>
+  .site-header { padding-top: .75rem; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; min-height: 2.2rem; }
+  .masthead {
+    display: flex; align-items: center; justify-content: center; gap: 1.1rem;
+    text-decoration: none; color: var(--text); margin-top: .5rem;
+  }
+  .masthead:hover { color: var(--text); }
+  .masthead-title {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(2.1rem, 6.5vw, 4.4rem); letter-spacing: -.01em; line-height: 1;
+  }
+  .tagline {
+    text-align: center; margin: .5rem 0 .9rem; color: var(--text-muted);
+    font-style: italic; font-size: 1rem;
+  }
+  .nav { border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); }
+  .nav ul {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem 2.25rem;
+    list-style: none; margin: 0; padding: .55rem 0;
+  }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+  .nav a[aria-current='page'] { color: var(--accent); }
+  @media (max-width: 640px) {
+    .masthead { flex-direction: column; gap: .4rem; }
+    :global(.masthead-logo) { width: 84px; }
+    .nav ul { gap: .25rem 1.25rem; }
+  }
+</style>

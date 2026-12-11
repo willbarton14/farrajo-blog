@@ -1,0 +1,25 @@
+{
+  "name": "farrajo-investments",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  },
+  "type": "module",
+  "private": true
+}

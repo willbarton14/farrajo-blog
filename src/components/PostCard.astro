@@ -1,0 +1,26 @@
+---
+import type { Post } from '../utils';
+import { formatDate, slugify } from '../utils';
+
+interface Props { post: Post; featured?: boolean }
+const { post, featured = false } = Astro.props;
+const { title, subheading, date, tags } = post.data;
+const topic = tags[0];
+---
+<article class:list={['card', { featured }]}>
+  {topic && <a class="kicker label" href={`/topics/${slugify(topic)}/`}>{topic}</a>}
+  <h2 class="card-title"><a href={`/posts/${post.id}/`}>{title}</a></h2>
+  <p class="card-dek">{subheading}</p>
+  <p class="meta label"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: .35rem; }
+  .card-title { margin: 0; font-size: 1.45rem; }
+  .card-title a { text-decoration: none; }
+  .card-title a:hover { color: var(--accent); }
+  .card-dek { margin: 0; color: var(--text-muted); font-size: 1.02rem; line-height: 1.5; }
+  .meta { margin: .2rem 0 0; }
+  .featured .card-title { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.08; }
+  .featured .card-dek { font-size: 1.25rem; color: var(--text); font-style: italic; max-width: 46rem; }
+</style>

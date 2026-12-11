@@ -1,0 +1,36 @@
+/* ==========================================================
+   THEME — change the look of the whole site from this file.
+   Light mode is :root; dark mode is [data-theme='dark'].
+   ========================================================== */
+:root {
+  /* Fonts */
+  --font-display: 'Playfair Display', 'Times New Roman', Georgia, serif; /* masthead + headlines */
+  --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;      /* article text */
+
+  /* Light palette — newsprint */
+  --bg: #fbf9f4;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #5b5b57;
+  --rule: #1a1a1a;          /* heavy newspaper rules */
+  --rule-light: #d8d4c8;    /* hairlines between cards */
+  --accent: #1e4d36;        /* dark green */
+  --accent-hover: #143726;
+  --accent-soft: #e3ece6;
+
+  /* Sizing */
+  --content-width: 1180px;
+  --article-width: 680px;
+}
+
+[data-theme='dark'] {
+  --bg: #121412;
+  --surface: #1a1d1a;
+  --text: #ecebe6;
+  --text-muted: #a6a69e;
+  --rule: #ecebe6;
+  --rule-light: #34382f;
+  --accent: #6fbf8f;        /* lighter green so it reads on dark */
+  --accent-hover: #8fd3aa;
+  --accent-soft: #1d2c23;
+}

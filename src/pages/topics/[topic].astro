@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, slugify, type Post } from '../../utils';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const topics = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return topics.map((name) => ({
+    params: { topic: slugify(name) },
+    props: { name, posts: posts.filter((p) => p.data.tags.includes(name)) },
+  }));
+}
+
+const { name, posts } = Astro.props as { name: string; posts: Post[] };
+---
+<BaseLayout title={name} description={`Posts about ${name}.`}>
+  <p class="label kicker topic-label">Topic</p>
+  <h1 class="page-title">{name}</h1>
+  <p class="page-dek">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+  <div class="list">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+  <p><a class="label" href="/topics/">← All topics</a></p>
+</BaseLayout>
+
+<style>
+  .topic-label { margin: 2rem 0 0; }
+  .page-title { margin-top: 0; text-transform: capitalize; }
+  .list { border-top: 3px solid var(--rule); margin-bottom: 2rem; }
+  .list > :global(.card) { padding: 1.25rem 0; border-bottom: 1px solid var(--rule-light); }
+</style>
