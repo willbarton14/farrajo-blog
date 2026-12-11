@@ -9,8 +9,8 @@ export const AUTHOR = 'Farrajo';
 // Fill these in from https://giscus.app once the site's GitHub repo exists.
 // While `repo` is empty, the comments box is hidden.
 export const GISCUS = {
-  repo: '', // e.g. 'your-username/farrajo-blog'
-  repoId: '',
-  category: 'Comments',
-  categoryId: '',
+  repo: 'willbarton14/farrajo-blog',
+  repoId: 'R_kgDOWO9m_A',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOWO9m_M4DNLz0',
 };
