@@ -37,4 +37,12 @@ Price Target: 225 NOK
 
 Long Term Hold.
 
+<div class="tradingview-widget-container" style="width:360px;max-width:100%;margin:1.25rem 0 1.5rem auto">
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright" style="font-size:.85rem;text-align:center"><a href="https://www.tradingview.com/symbols/OSL-STECH/" rel="noopener nofollow" target="_blank">STECH stock price</a> by TradingView</div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol": "OSL:STECH", "width": "100%", "height": 260, "locale": "en", "dateRange": "12M", "colorTheme": "light", "isTransparent": false, "autosize": false}
+  </script>
+</div>
+
 Disclaimer: I own shares in SoilTech. I used Claude to help build these slides (but not the writing).
