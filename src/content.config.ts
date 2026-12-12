@@ -8,7 +8,8 @@ const posts = defineCollection({
     // One-sentence summary shown under the headline on cards and posts
     subheading: z.string(),
     date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
+    // Tags are lowercased so 'Stocks' and 'stocks' are the same topic
+    tags: z.array(z.string().transform((t) => t.trim().toLowerCase())).default([]),
     draft: z.boolean().default(false),
     // true = keep this post as the lead story at the top of the home page
     pinned: z.boolean().default(false),
