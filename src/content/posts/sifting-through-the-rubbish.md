@@ -2,7 +2,7 @@
 title: "Sifting Through the Rubbish"
 subheading: "Taking bigger risks through an underreported segment of the market"
 date: 2026-12-12
-tags: [investing]
+tags: [investing, stocks]
 pinned: true
 ---
 
