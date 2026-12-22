@@ -11,26 +11,6 @@ Volex PLC is in the cabling business and offers a multitude of cords and cables 
 
 Trading about 25% off the 52-week high, the market has been digesting a relatively "conservative" (bad) revenue estimate which pencilled in "only" single-digit revenue growth for the second half of 2026. However, at a price-to-sales ratio sub 1.0x and solid profitability, Volex has a clear path to sustained share price gains via the current industry tailwinds accelerating or acquisitions (Volex has made 13 acquisitions since 2019).
 
-<div class="tradingview-widget-container" style="height:480px;width:100%;margin:2rem 0">
-  <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
-  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/LSE-VLX/" rel="noopener nofollow" target="_blank">VLX chart by TradingView</a></div>
-  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-  {
-    "autosize": true,
-    "symbol": "LSE:VLX",
-    "interval": "D",
-    "range": "12M",
-    "timezone": "Europe/London",
-    "theme": "light",
-    "style": "1",
-    "locale": "en",
-    "allow_symbol_change": false,
-    "hide_side_toolbar": true,
-    "support_host": "https://www.tradingview.com"
-  }
-  </script>
-</div>
-
 ![Bar chart: Volex revenue has nearly tripled since FY21. Revenue in USD millions, years to March, with operating margin: FY21 443 (9.7%), FY22 615 (9.1%), FY23 723 (9.3%), FY24 913 (9.8%), FY25 1,087 (9.8%), FY26 1,243 (10.2%); consensus estimates FY27E 1,411 (10.9%) and FY28E 1,522 (11.1%).](/images/volex-revenue-track-record.png)
 
 Even at this low P/S ratio, if we do see revenues continue to grow (with the underlying margins hopefully continuing to improve), that could result in meaningful price gains. At 1.5 billion in revenue, share prices could appreciate by 50%, which would rely on sub 10% revenue growth. I believe continued growth in the EV and data center industries (not guaranteed by any means) could easily surpass estimates and drive growth into the double digits.
